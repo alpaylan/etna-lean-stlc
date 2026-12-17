@@ -10,16 +10,13 @@ import BasaltStlc.Props
 The same JSON line per (property, strategy) run as etna-lean-lib's `Etna.runMain`. A run is a
 Basalt property at the `IO` interpretation (SplitMix), with `ioGen` reseeded with
 `SplitMix.ofSeed seed` before each property, for at most `attempts` attempts (discards included)
-or until the first failure, as `Etna.run` does. The generators take no size, so `size` is printed as
-10, the root runner's default `--size`, and does not affect the run; `gen_errors` is always 0 (a
-Basalt `IO` draw cannot fail).
+or until the first failure, as `Etna.run` does. `size` is the strategy's `Strategy.size` (there is no
+`--size`); `gen_errors` is always 0 (a Basalt `IO` draw cannot fail).
 -/
 
 open Basalt.PBT
 
 namespace BasaltStlc
-
-def size : Nat := 10
 
 structure RunResult where
   tests : Nat
@@ -59,7 +56,7 @@ def runMain (args : List String) : IO UInt32 := do
       let status :=
         if r.counterexample.isSome then "FoundBug" else if r.tests == 0 && r.discards > 0 then "GaveUp" else "Passed"
       let secs := (Float.ofNat r.nanos) / 1e9
-      IO.println s!"\{\"workload\": {Etna.jsonStr w}, \"variant\": {Etna.jsonStr v}, \"property\": {Etna.jsonStr name}, \"strategy\": {Etna.jsonStr s}, \"seed\": {seed}, \"size\": {size}, \"attempts\": {attempts}, \"tests\": {r.tests}, \"discards\": {r.discards}, \"gen_errors\": 0, \"status\": {Etna.jsonStr status}, \"foundbug\": {r.counterexample.isSome}, \"time_s\": {secs}, \"counterexample\": {r.counterexample.getD "null"}}"
+      IO.println s!"\{\"workload\": {Etna.jsonStr w}, \"variant\": {Etna.jsonStr v}, \"property\": {Etna.jsonStr name}, \"strategy\": {Etna.jsonStr s}, \"seed\": {seed}, \"size\": {st.size}, \"attempts\": {attempts}, \"tests\": {r.tests}, \"discards\": {r.discards}, \"gen_errors\": 0, \"status\": {Etna.jsonStr status}, \"foundbug\": {r.counterexample.isSome}, \"time_s\": {secs}, \"counterexample\": {r.counterexample.getD "null"}}"
     return 0
   | _ =>
     IO.eprintln "usage: etna_basalt STLC active <property|all> <strategy> [--seed N] [--attempts N]"

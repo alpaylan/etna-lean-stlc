@@ -17,14 +17,22 @@ open STLC Basalt.PBT
 /-- A Basalt term generator, usable at any interpretation. -/
 abbrev ExprGen := (G : Type → Type) → [Gen G] → G Expr
 
-/-- A strategy: a named term generator. -/
+/-- A strategy: a named term generator, and the `size` the runner reports for it. -/
 structure Strategy where
   name : String
   gen : ExprGen
+  size : Nat
 
-def basaltTyped : Strategy := ⟨"basaltTyped", fun _ _ => genTyped⟩
+/-- `genTyped` takes no size; its reported `size` is the root runner's default `--size`, 10. -/
+def basaltTyped : Strategy := ⟨"basaltTyped", fun _ _ => genTyped, 10⟩
 
-def strategies : List Strategy := [basaltTyped]
+/-- The size `basaltTypedSized` runs at: the depth of the workload's `bespoke` (`genExpr [] typ 5`). -/
+def sizedDepth : Nat := 5
+
+def basaltTypedSized : Strategy :=
+  ⟨"basaltTypedSized", fun G _ => (genTypedSized : WithSize G Expr).run sizedDepth, sizedDepth⟩
+
+def strategies : List Strategy := [basaltTyped, basaltTypedSized]
 
 /-- The property's result as a Basalt test: `none` discards, `some b` checks `b`. -/
 def verdict [Gen G] (r : Option Bool) (inputs : Unit → List String) : PropM G Unit :=

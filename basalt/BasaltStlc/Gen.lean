@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: Harrison Goldstein & Ernest Ng
 -/
 import Basalt.Combinators
+import Basalt.Sized
 import EtnaLean.STLC.Base
 /-!
 # ETNA STLC: Basalt generators for types and well-typed terms
@@ -105,5 +106,80 @@ context from `genTerm`. -/
 def genTyped [Gen G] : G Expr := do
   let τ ← genType
   genTerm [] τ
+
+/-! ## Size-bounded variants
+
+Not in Basalt: `genType` and `genTerm` bounded by Basalt's ambient size (`Basalt/Sized.lean`'s
+`Sized.sized` / `Sized.resize`, run with `WithSize`), because the unbounded ones are heavy-tailed
+(the largest of `N` draws has on the order of `N ^ 2` constructors). At size `n + 1` each is the
+original with its recursive calls at size `n` (`genTermSized` also draws its application's argument
+type with `genTypeSized` at size `n`); at size `0` each keeps only its non-recursive branches
+(`genTypeSized`: `TBool`; `genTermSized`: `genZero` and, when `Γ` has one of type `τ`, a variable).
+So a type's depth and a term's depth are at most the size. -/
+
+/-- `genType`, its depth bounded by the size. -/
+def genTypeSized [Gen G] [Sized G] [MonoSized G] : G Typ :=
+  Sized.sized fun
+    | 0 => pure TBool
+    | n + 1 =>
+      oneOf! [
+        fun _ => pure TBool,
+        fun _ => do
+          let τ1 ← Sized.resize n genTypeSized
+          let τ2 ← Sized.resize n genTypeSized
+          return TFun τ1 τ2]
+partial_fixpoint
+
+/-- `genTerm`, its depth bounded by the size. -/
+def genTermSized [Gen G] [Sized G] [MonoSized G] (Γ : Ctx) (τ : Typ) : G Expr :=
+  let vars := varsWithType Γ τ
+  Sized.sized fun
+    | 0 =>
+      if hne : vars ≠ [] then
+        oneOf! [
+          fun _ => genZero Γ τ,
+          fun _ => elements vars hne
+        ]
+      else
+        genZero Γ τ
+    | n + 1 =>
+      if hne : vars ≠ [] then
+        oneOf! [
+          fun _ => genZero Γ τ,
+          fun _ => elements vars hne,
+          fun _ => do
+            let argTy ← Sized.resize n genTypeSized
+            let e1 ← Sized.resize n (genTermSized Γ (TFun argTy τ))
+            let e2 ← Sized.resize n (genTermSized Γ argTy)
+            return App e1 e2,
+          fun _ =>
+            match τ with
+            | TBool => genBool
+            | TFun τ1 τ2 => do
+              let e ← Sized.resize n (genTermSized (τ1 :: Γ) τ2)
+              return Abs τ1 e
+        ]
+      else
+        oneOf! [
+          fun _ => genZero Γ τ,
+          fun _ => do
+            let argTy ← Sized.resize n genTypeSized
+            let e1 ← Sized.resize n (genTermSized Γ (TFun argTy τ))
+            let e2 ← Sized.resize n (genTermSized Γ argTy)
+            return App e1 e2,
+          fun _ =>
+            match τ with
+            | TBool => genBool
+            | TFun τ1 τ2 => do
+              let e ← Sized.resize n (genTermSized (τ1 :: Γ) τ2)
+              return Abs τ1 e
+        ]
+partial_fixpoint
+
+/-- `genTyped` with the sized variants: a type of depth at most the size, then a closed term of
+that type of depth at most the size. -/
+def genTypedSized [Gen G] [Sized G] [MonoSized G] : G Expr := do
+  let τ ← genTypeSized
+  genTermSized [] τ
 
 end BasaltStlc
