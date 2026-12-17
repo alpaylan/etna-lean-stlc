@@ -19,22 +19,55 @@
       }
     }
   ],
+  "tags": {
+    "plausible": [
+      "bespoke",
+      "typeBased"
+    ],
+    "basalt": [
+      "basaltTyped",
+      "basaltTypedSized"
+    ]
+  },
   "capabilities": {
     "solve": [
       {
-        "Command": {
-          "command": "lake",
-          "args": [
-            "exe",
-            "etna",
-            "STLC",
-            "active",
-            "${property}",
-            "${strategy}",
-            "--seed",
-            "${seed}"
-          ],
-          "run_at": "${workload_path}"
+        "Match": {
+          "value": "strategy",
+          "options": {
+            "plausible": {
+              "Command": {
+                "command": "lake",
+                "args": [
+                  "exe",
+                  "etna",
+                  "STLC",
+                  "active",
+                  "${property}",
+                  "${strategy}",
+                  "--seed",
+                  "${seed}"
+                ],
+                "run_at": "${workload_path}"
+              }
+            },
+            "basalt": {
+              "Command": {
+                "command": "lake",
+                "args": [
+                  "exe",
+                  "etna_basalt",
+                  "STLC",
+                  "active",
+                  "${property}",
+                  "${strategy}",
+                  "--seed",
+                  "${seed}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            }
+          }
         }
       }
     ]

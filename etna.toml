@@ -1,8 +1,8 @@
 name = "stlc-lean"
 language = "Lean"
-description = "Simply Typed Lambda Calculus property-based testing workload (Lean 4, Plausible)."
+description = "Simply Typed Lambda Calculus property-based testing workload (Lean 4, Plausible and Basalt)."
 
-strategies = ["bespoke", "typeBased"]
+strategies = ["bespoke", "typeBased", "basaltTyped", "basaltTypedSized"]
 
 mutations = [
   "shift_var_none",
