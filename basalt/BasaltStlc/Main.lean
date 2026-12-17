@@ -56,7 +56,7 @@ def runMain (args : List String) : IO UInt32 := do
       let status :=
         if r.counterexample.isSome then "FoundBug" else if r.tests == 0 && r.discards > 0 then "GaveUp" else "Passed"
       let secs := (Float.ofNat r.nanos) / 1e9
-      IO.println s!"\{\"workload\": {Etna.jsonStr w}, \"variant\": {Etna.jsonStr v}, \"property\": {Etna.jsonStr name}, \"strategy\": {Etna.jsonStr s}, \"seed\": {seed}, \"size\": {st.size}, \"attempts\": {attempts}, \"tests\": {r.tests}, \"discards\": {r.discards}, \"gen_errors\": 0, \"status\": {Etna.jsonStr status}, \"foundbug\": {r.counterexample.isSome}, \"time_s\": {secs}, \"counterexample\": {r.counterexample.getD "null"}}"
+      IO.println s!"\{\"variant\": {Etna.jsonStr v}, \"property\": {Etna.jsonStr name}, \"strategy\": {Etna.jsonStr s}, \"seed\": {seed}, \"size\": {st.size}, \"attempts\": {attempts}, \"tests\": {r.tests}, \"discards\": {r.discards}, \"gen_errors\": 0, \"status\": {Etna.jsonStr status}, \"foundbug\": {r.counterexample.isSome}, \"time_s\": {secs}, \"counterexample\": {r.counterexample.getD "null"}}"
     return 0
   | _ =>
     IO.eprintln "usage: etna_basalt STLC active <property|all> <strategy> [--seed N] [--attempts N]"
