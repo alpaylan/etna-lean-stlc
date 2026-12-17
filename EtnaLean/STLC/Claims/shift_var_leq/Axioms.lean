@@ -3,7 +3,7 @@ import EtnaLean.STLC.Claims.shift_var_leq.Claims
 # Axioms of the STLC/shift_var_leq claims
 
 Every statement below must depend on a subset of `propext`, `Classical.choice`, `Quot.sound`.
-Check with `lake env lean EtnaLean/STLC/Claims/shift_var_leq/Axioms.lean` (not part of the build).
+Check with `lake lean EtnaLean/STLC/Claims/shift_var_leq/Axioms.lean` (not part of the build).
 -/
 
 -- BS

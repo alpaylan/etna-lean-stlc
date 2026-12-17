@@ -1,9 +1,9 @@
 import EtnaLean.STLC.Lib.Typing
-import EtnaLean.STLC.Gen.SpecSf
+import EtnaLean.STLC.Variants.SpecSf
 /-!
 # The correct STLC code `Sf` against the specification
 
-Correctness library for `Gen/Sf.lean` and `Gen/SpecSf.lean`:
+Correctness library for `Variants/Sf.lean` and `Variants/SpecSf.lean`:
 1. Weakening and strengthening for `shiftGo` / `shift`.
 2. Typing preservation for `subst` and `substTop`.
 3. Typing preservation for `pstep` and `multistep`.

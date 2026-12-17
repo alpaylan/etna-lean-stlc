@@ -3,7 +3,7 @@ import EtnaLean.STLC.Claims.shift_abs_no_incr.Claims
 # Axioms of the STLC/shift_abs_no_incr claims
 
 Each must be a subset of `{propext, Classical.choice, Quot.sound}`. Check with
-`lake env lean EtnaLean/STLC/Claims/shift_abs_no_incr/Axioms.lean` (through `crun.py`).
+`lake lean EtnaLean/STLC/Claims/shift_abs_no_incr/Axioms.lean` (through `crun.py`).
 -/
 
 -- BS (PROVED)

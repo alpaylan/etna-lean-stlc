@@ -17,9 +17,9 @@ variations), the properties, the strategies, and the runner's workload value. -/
   root := `Main
 
 /-- The bug-quantification proofs: the correct-code library (`Lib/`), the per-mutant blind
-predicates and claims (`Claims/<m>/`), and, through their imports, the per-mutant modules (`Gen/`).
-Each module builds on its own (no root imports them together). The `Axioms.lean` files are not
-built; `lake lean` on them prints the axioms (`axioms.txt`). -/
+predicates and claims (`Claims/<m>/`), and, through their imports, the per-mutant modules
+(`Variants/`). Each module builds on its own (no root imports them together). The `Axioms.lean`
+files are not built; `lake lean` on them prints the axioms (`axioms.txt`). -/
 @[default_target] lean_lib STLCProofs where
   roots := #[`EtnaLean.STLC.Claims.shift_abs_no_incr.Claims,
     `EtnaLean.STLC.Claims.shift_abs_no_incr.Pred,
@@ -48,25 +48,25 @@ built; `lake lean` on them prints the axioms (`axioms.txt`). -/
     `EtnaLean.STLC.Claims.substTop_no_shift.Pred,
     `EtnaLean.STLC.Lib.Sf,
     `EtnaLean.STLC.Lib.Typing,
-    `EtnaLean.STLC.Gen.Sb_shift_abs_no_incr,
-    `EtnaLean.STLC.Gen.Sb_shift_var_all,
-    `EtnaLean.STLC.Gen.Sb_shift_var_leq,
-    `EtnaLean.STLC.Gen.Sb_shift_var_none,
-    `EtnaLean.STLC.Gen.Sb_subst_abs_no_incr,
-    `EtnaLean.STLC.Gen.Sb_subst_abs_no_shift,
-    `EtnaLean.STLC.Gen.Sb_subst_var_all,
-    `EtnaLean.STLC.Gen.Sb_subst_var_none,
-    `EtnaLean.STLC.Gen.Sb_substTop_no_shift_back,
-    `EtnaLean.STLC.Gen.Sb_substTop_no_shift,
-    `EtnaLean.STLC.Gen.Sf,
-    `EtnaLean.STLC.Gen.SpecSb_shift_abs_no_incr,
-    `EtnaLean.STLC.Gen.SpecSb_shift_var_all,
-    `EtnaLean.STLC.Gen.SpecSb_shift_var_leq,
-    `EtnaLean.STLC.Gen.SpecSb_shift_var_none,
-    `EtnaLean.STLC.Gen.SpecSb_subst_abs_no_incr,
-    `EtnaLean.STLC.Gen.SpecSb_subst_abs_no_shift,
-    `EtnaLean.STLC.Gen.SpecSb_subst_var_all,
-    `EtnaLean.STLC.Gen.SpecSb_subst_var_none,
-    `EtnaLean.STLC.Gen.SpecSb_substTop_no_shift_back,
-    `EtnaLean.STLC.Gen.SpecSb_substTop_no_shift,
-    `EtnaLean.STLC.Gen.SpecSf]
+    `EtnaLean.STLC.Variants.Sb_shift_abs_no_incr,
+    `EtnaLean.STLC.Variants.Sb_shift_var_all,
+    `EtnaLean.STLC.Variants.Sb_shift_var_leq,
+    `EtnaLean.STLC.Variants.Sb_shift_var_none,
+    `EtnaLean.STLC.Variants.Sb_subst_abs_no_incr,
+    `EtnaLean.STLC.Variants.Sb_subst_abs_no_shift,
+    `EtnaLean.STLC.Variants.Sb_subst_var_all,
+    `EtnaLean.STLC.Variants.Sb_subst_var_none,
+    `EtnaLean.STLC.Variants.Sb_substTop_no_shift_back,
+    `EtnaLean.STLC.Variants.Sb_substTop_no_shift,
+    `EtnaLean.STLC.Variants.Sf,
+    `EtnaLean.STLC.Variants.SpecSb_shift_abs_no_incr,
+    `EtnaLean.STLC.Variants.SpecSb_shift_var_all,
+    `EtnaLean.STLC.Variants.SpecSb_shift_var_leq,
+    `EtnaLean.STLC.Variants.SpecSb_shift_var_none,
+    `EtnaLean.STLC.Variants.SpecSb_subst_abs_no_incr,
+    `EtnaLean.STLC.Variants.SpecSb_subst_abs_no_shift,
+    `EtnaLean.STLC.Variants.SpecSb_subst_var_all,
+    `EtnaLean.STLC.Variants.SpecSb_subst_var_none,
+    `EtnaLean.STLC.Variants.SpecSb_substTop_no_shift_back,
+    `EtnaLean.STLC.Variants.SpecSb_substTop_no_shift,
+    `EtnaLean.STLC.Variants.SpecSf]

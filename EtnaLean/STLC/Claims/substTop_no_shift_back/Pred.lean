@@ -1,6 +1,6 @@
-import EtnaLean.STLC.Gen.Sb_substTop_no_shift_back
-import EtnaLean.STLC.Gen.SpecSb_substTop_no_shift_back
-import EtnaLean.STLC.Gen.SpecSf
+import EtnaLean.STLC.Variants.Sb_substTop_no_shift_back
+import EtnaLean.STLC.Variants.SpecSb_substTop_no_shift_back
+import EtnaLean.STLC.Variants.SpecSf
 /-!
 # STLC/substTop_no_shift_back: the claim's input, validity, P, and the blind predicate b
 

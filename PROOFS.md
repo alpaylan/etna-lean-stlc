@@ -6,20 +6,17 @@ This branch adds, on top of the workload (`main`):
 EtnaLean/STLC/Lib/          correct-code library: Sf satisfies both properties (Typing, Sf, Axioms)
 EtnaLean/STLC/Claims/<m>/   per mutant: Pred.lean (the blind predicate b), Claims.lean (+ helpers),
                             Axioms.lean (#print axioms of every main theorem), CLAIMS.md
-EtnaLean/STLC/Gen/          the per-mutant modules the claims import (Sf, Sb_<m>, SpecSf, SpecSb_<m>)
+EtnaLean/STLC/Variants/     the per-mutant modules the claims import (Sf, Sb_<m>, SpecSf, SpecSb_<m>)
 axioms.txt                  the output of `lake lean` on the 11 Axioms.lean files
 ```
 
-The `Gen/` modules are the marauders variants of `Impl.lean` expanded one per namespace (`STLC.Sf`
-is the correct code, `STLC.Sb_<m>` is mutant `m`, `STLC.Spec<variant>` the properties over it),
-copied verbatim from the port (their header still names the port's generator, which is not part
-of this repo). The claims need every mutant side by side, which a single marauders-activated
-`Impl.lean` cannot give.
+The `Variants/` modules are the marauders variants of `Impl.lean` expanded one per namespace
+(`STLC.Sf` is the base code, `STLC.Sb_<m>` is `Impl.lean` with variant `m` active,
+`STLC.Spec<variant>` is `Spec.lean` over it), kept as files for the proofs. The claims need every
+mutant side by side, which a single marauders-activated `Impl.lean` cannot give.
 
 Build: `lake build` (targets `EtnaLean`, `etna` and `STLCProofs`; each claim module builds on its
 own). Axioms: `lake lean EtnaLean/STLC/Claims/<m>/Axioms.lean` (and `EtnaLean/STLC/Lib/Axioms.lean`).
-(`lake env lean`, which the copied `Lib/Axioms.lean` header mentions, does not work here: the
-search path puts etna-lean-lib's `EtnaLean/` first, so it cannot find this package's oleans.)
 
 Glossary (from the port): `b` is the blind bug predicate (`member` in `Pred.lean`), written from
 inputs only by an author who never saw the fixed code; `P` is the property on the mutant `Sb`,

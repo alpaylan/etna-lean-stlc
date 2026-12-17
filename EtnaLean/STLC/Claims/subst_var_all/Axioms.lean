@@ -3,7 +3,7 @@ import EtnaLean.STLC.Claims.subst_var_all.Claims
 # Axioms of the STLC/subst_var_all claims
 
 Each must be a subset of `propext`, `Classical.choice`, `Quot.sound`. Check with
-`lake env lean EtnaLean/STLC/Claims/subst_var_all/Axioms.lean` (not part of the `EtnaLean` build).
+`lake lean EtnaLean/STLC/Claims/subst_var_all/Axioms.lean` (not part of the `EtnaLean` build).
 -/
 
 -- BS (proved)

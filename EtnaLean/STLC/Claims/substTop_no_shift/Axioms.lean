@@ -3,7 +3,7 @@ import EtnaLean.STLC.Claims.substTop_no_shift.Claims
 # Axioms of the STLC/substTop_no_shift claims
 
 Each must be a subset of `propext`, `Classical.choice`, `Quot.sound`. Check with
-`lake env lean EtnaLean/STLC/Claims/substTop_no_shift/Axioms.lean`.
+`lake lean EtnaLean/STLC/Claims/substTop_no_shift/Axioms.lean`.
 -/
 
 -- BS and non-vacuity of member

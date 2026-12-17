@@ -3,7 +3,7 @@ import EtnaLean.STLC.Lib.Sf
 # Axioms of the STLC correctness library for `Sf`
 
 Every statement below must depend on a subset of `propext`, `Classical.choice`, `Quot.sound`.
-Check with `lake env lean EtnaLean/STLC/Lib/Axioms.lean` (not part of the `EtnaLean` build).
+Check with `lake lean EtnaLean/STLC/Lib/Axioms.lean` (not part of the `EtnaLean` build).
 -/
 
 -- Shared typing equations and spec helpers

@@ -1,6 +1,6 @@
-import EtnaLean.STLC.Gen.Sb_subst_var_all
-import EtnaLean.STLC.Gen.SpecSb_subst_var_all
-import EtnaLean.STLC.Gen.SpecSf
+import EtnaLean.STLC.Variants.Sb_subst_var_all
+import EtnaLean.STLC.Variants.SpecSb_subst_var_all
+import EtnaLean.STLC.Variants.SpecSf
 /-!
 # STLC/subst_var_all: the claim's input, validity, P, and the blind predicate b
 
