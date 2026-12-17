@@ -161,9 +161,8 @@ generating one huge term, and at 20,000 attempts the run was killed at the 20 GB
 Each property draws its one `Expr` argument from the generator, then `assume`s on `none` and
 `check`s on `some b` (`basalt/BasaltStlc/Props.lean`).
 
-**Running.** Before the first Basalt run in a checkout (for etna-cli: in its copy of the workload,
-before any Basalt experiment), fetch Mathlib's build cache in `basalt/`. Without it, Lake builds
-Mathlib from source, under etna-cli inside a timed solve.
+**Running.** When running standalone, fetch Mathlib's build cache in `basalt/` once before the first Basalt
+build (under etna-cli the setup step does it, below); without it Lake builds Mathlib from source:
 
 ```
 cd basalt
@@ -179,12 +178,14 @@ included, default 200000) or stops at the first failure, as the root runner does
 strategy's (10 for `basaltTyped`, which takes none; 5 for `basaltTypedSized`), `gen_errors` is always
 0 (a Basalt draw cannot fail), and there is no `--size` or `--shrink`.
 
-`steps.json` dispatches on the strategy (a `Match` over the tags `plausible` and `basalt`): the
-Plausible strategies run `lake exe etna ...` at the root, the Basalt ones `lake exe etna_basalt ...`
-in `basalt/`. The build step is the root's `lake build` alone (etna-cli's build steps do not get the
-strategy), so a Plausible experiment never touches Mathlib. As a result the first Basalt solve after
-each mutation rebuilds `Impl.lean`'s dependents and `BasaltStlc` (`lake exe` does it) inside
-etna-cli's timeout. The runner's `time_s` does not include that build.
+`steps.json` keys its setup, build and solve steps on the strategy (a `Match` over the tags
+`plausible` and `basalt`). For a Basalt strategy, setup fetches Mathlib's cache in `basalt/` once per
+workload checkout (`"once": true`) and the build runs `lake build` at the root and then in `basalt/`;
+for a Plausible strategy both are no-ops beyond the root `lake build`, so a Plausible experiment never
+downloads or builds Mathlib. etna-cli builds before each task whose strategy needs a different build
+than the last one, so Basalt is built outside the timed solve. Solve runs `lake exe etna ...` at the
+root or `lake exe etna_basalt ...` in `basalt/`. This needs an etna-cli with strategy-keyed builds
+(alpaylan/etna-cli#87, after 0.2.0; 0.2.0 rejects a `Match` on the strategy in build steps).
 
 **Results.** `results/stlc-basalt-seed0.jsonl`: every (variant, property, Basalt strategy), seed 0
 (the `variant` field there is the activated mutant, `Sf` for the base code, as in

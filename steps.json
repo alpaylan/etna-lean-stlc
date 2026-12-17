@@ -7,6 +7,32 @@
           "--version"
         ]
       }
+    },
+    {
+      "Match": {
+        "value": "strategy",
+        "options": {
+          "plausible": {
+            "Command": {
+              "command": "true",
+              "args": [],
+              "once": true
+            }
+          },
+          "basalt": {
+            "Command": {
+              "command": "lake",
+              "args": [
+                "exe",
+                "cache",
+                "get"
+              ],
+              "run_at": "${workload_path}/basalt",
+              "once": true
+            }
+          }
+        }
+      }
     }
   ],
   "build_steps": [
@@ -15,7 +41,30 @@
         "command": "lake",
         "args": [
           "build"
-        ]
+        ],
+        "run_at": "${workload_path}"
+      }
+    },
+    {
+      "Match": {
+        "value": "strategy",
+        "options": {
+          "plausible": {
+            "Command": {
+              "command": "true",
+              "args": []
+            }
+          },
+          "basalt": {
+            "Command": {
+              "command": "lake",
+              "args": [
+                "build"
+              ],
+              "run_at": "${workload_path}/basalt"
+            }
+          }
+        }
       }
     }
   ],
