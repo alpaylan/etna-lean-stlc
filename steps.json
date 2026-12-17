@@ -25,7 +25,8 @@
       "typeBased"
     ],
     "basalt": [
-      "basaltTyped"
+      "basaltTyped",
+      "basaltTypedSized"
     ]
   },
   "capabilities": {
