@@ -23,11 +23,20 @@ By hand (Lean `v4.36.0` via elan):
 lake build
 lake exe etna list
 lake exe etna STLC active <property|all> <strategy> [--seed N] [--size N] [--attempts N]
+                [--shrink] [--shrink-steps N]
 ```
 
 The runner prints one JSON line per (property, strategy) run: `workload`, `variant`, `property`,
-`strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `foundbug`, `time_s`,
-`counterexample` (the inputs' `repr`s, or `null`). Runs are deterministic per seed.
+`strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `status` (etna-cli's
+`FoundBug`, `GaveUp` or `Passed`), `foundbug`, `time_s`, `counterexample` (the inputs' `repr`s, or
+`null`), and with `--shrink` also `shrunk`: the counterexample greedily shrunk (only candidates that
+still fail are kept, so it is a failing input). Runs are deterministic per seed, and `--shrink` does
+not change the run itself.
+
+Shrinking: `Typ` uses Plausible's derived `Shrinkable`; `Expr` has a hand-written one in
+`Strategies.lean`, the derived candidates plus type-directed ones (a redex `App (Abs t b) a` also
+tries `App (Abs t' b) (zeroValue t')` for each smaller type `t'`), because derived shrinking gets
+stuck on typed terms: its type-changing candidates are ill-typed and get discarded.
 
 ### Mutants
 
@@ -86,8 +95,10 @@ Ported from `etna-rocq-stlc`: 10 mutants (`shift_*`, `subst_*`, `substTop_*`), 2
 In `results/stlc-seed0.jsonl` the variant `Sf` is the correct code and the other variants are the
 mutants (the campaign ran on per-mutant modules; this repo runs the same code as `active` after
 `marauders set`). The etna.toml tasks are exactly the 20 found (mutation, property) pairs; each
-witness is the shortest counterexample the campaign found for the pair (unshrunk `repr`s of the
-input term, so they are large).
+witness is that campaign row's counterexample shrunk (the row rerun after `marauders set`, same
+property, strategy, seed, size and attempts, plus `--shrink`), written as `(arg1 ...)`: the input
+`repr`s with whitespace collapsed, each non-atomic one in parentheses (the Rocq workloads' form).
+The 20 witnesses are 164-266 bytes (the unshrunk ones were 18-67 KB).
 
 ## Findings about ETNA's STLC workload
 
@@ -111,9 +122,6 @@ adds the correct-code library (`EtnaLean/STLC/Lib/`), the per-mutant blind predi
 
 ## Open questions
 
-- **etna-cli result format.** etna-cli's driver reads a `status` field (e.g. `FoundBug`) from the
-  runner's JSON lines; etna-lean-lib's runner prints `foundbug` (a boolean) and no `status`. Until
-  the lib (or etna-cli) maps one to the other, etna-cli records the runs but may not classify them.
 - **Seeds.** The `solve` step passes etna-cli's per-trial `${seed}`; the campaign in `results/` used
   seed 0 (`--seed 0`), so etna-cli trials do not reproduce the campaign rows unless run with that
   seed by hand.
@@ -121,5 +129,4 @@ adds the correct-code library (`EtnaLean/STLC/Lib/`), the per-mutant blind predi
   etna-cli's timeout; the campaign used `--attempts 100000`.
 - **Base runs.** With no mutation, etna-cli runs the correct code (marauders `reset_all`), which is
   also `active`; no separate `Sf` variant exists.
-- **Witness size.** The witnesses are unshrunk campaign counterexamples (18–67 KB each), so
-  `etna.toml` is about 640 KB.
+- **Witnesses are not consumed yet:** no `test`/`shrink` capability reads them.
