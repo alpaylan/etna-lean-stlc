@@ -28,7 +28,7 @@ lake exe etna STLC active <property|all> <strategy> [--seed N] [--size N] [--att
                 [--shrink] [--shrink-steps N]
 ```
 
-The runner prints one JSON line per (property, strategy) run: `workload`, `variant`, `property`,
+The runner prints one JSON line per (property, strategy) run: `variant`, `property`,
 `strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `status` (etna-cli's
 `FoundBug`, `GaveUp` or `Passed`), `foundbug`, `time_s`, `counterexample` (the inputs' `repr`s, or
 `null`), and with `--shrink` also `shrunk`: the counterexample greedily shrunk (only candidates that
