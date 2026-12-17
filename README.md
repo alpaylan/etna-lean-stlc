@@ -100,6 +100,11 @@ property, strategy, seed, size and attempts, plus `--shrink`), written as `(arg1
 `repr`s with whitespace collapsed, each non-atomic one in parentheses (the Rocq workloads' form).
 The 20 witnesses are 164-266 bytes (the unshrunk ones were 18-67 KB).
 
+`etna.toml` starts with a baseline group (`mutations = []`, both properties, no witnesses), so
+etna-cli runs the correct code too. Each mutation group has a `[tasks.injection]` block (`kind =
+"marauders"`, the line of the variant's header in `EtnaLean/STLC/Impl.lean` and the function it
+is in) and a `[tasks.bug]` block (the invariant the mutant breaks, and how).
+
 ## Findings about ETNA's STLC workload
 
 No defect in ETNA's STLC workload itself was found (unlike BST, where the Coq metamorphic
