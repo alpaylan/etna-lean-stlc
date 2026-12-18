@@ -184,8 +184,8 @@ workload checkout (`"once": true`) and the build runs `lake build` at the root a
 for a Plausible strategy both are no-ops beyond the root `lake build`, so a Plausible experiment never
 downloads or builds Mathlib. etna-cli builds before each task whose strategy needs a different build
 than the last one, so Basalt is built outside the timed solve. Solve runs `lake exe etna ...` at the
-root or `lake exe etna_basalt ...` in `basalt/`. This needs an etna-cli with strategy-keyed builds
-(alpaylan/etna-cli#87, after 0.2.0; 0.2.0 rejects a `Match` on the strategy in build steps).
+root or `lake exe etna_basalt ...` in `basalt/`. This needs etna-cli 0.2.1 or later
+(strategy-keyed builds, alpaylan/etna-cli#87; 0.2.0 rejects a `Match` on the strategy in build steps).
 
 **Results.** `results/stlc-basalt-seed0.jsonl`: every (variant, property, Basalt strategy), seed 0
 (the `variant` field there is the activated mutant, `Sf` for the base code, as in
